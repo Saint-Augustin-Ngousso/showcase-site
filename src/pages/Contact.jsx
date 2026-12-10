@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useSite } from '../data/SiteContext.jsx'
 import PastoralForm from '../components/PastoralForm.jsx'
-import { Card, ComingSoon, CtaLink, PageHero, Section } from '../components/Layout.jsx'
+import { Card, CtaLink, PageHero, Section } from '../components/Layout.jsx'
 import { t } from '../i18n/index.jsx'
 
 function CopyButton({ value }) {
@@ -76,20 +76,24 @@ export default function Contact() {
             </p>
             {parish.transport ? <p className="mt-2 text-sm text-muted">{parish.transport}</p> : null}
             <dl className="mt-6 space-y-3 text-sm">
-              <div>
-                <dt className="font-medium">{t("Téléphone")}</dt>
-                <dd className="text-muted">
-                  {parish.phone ? <a href={`tel:${parish.phone.replace(/\s/g, '')}`}>{parish.phone}</a> : t('À préciser')}
-                </dd>
-              </div>
-              <div>
-                <dt className="font-medium">{t("Courriel")}</dt>
-                <dd className="text-muted">{parish.email ? <a href={`mailto:${parish.email}`}>{parish.email}</a> : 'À préciser'}</dd>
-              </div>
-              <div>
-                <dt className="font-medium">{t("Secrétariat")}</dt>
-                <dd className="text-muted">{parish.officeHours || 'Horaires à préciser'}</dd>
-              </div>
+              {parish.phone ? (
+                <div>
+                  <dt className="font-medium">{t("Téléphone")}</dt>
+                  <dd className="text-muted"><a href={`tel:${parish.phone.replace(/\s/g, '')}`}>{parish.phone}</a></dd>
+                </div>
+              ) : null}
+              {parish.email ? (
+                <div>
+                  <dt className="font-medium">{t("Courriel")}</dt>
+                  <dd className="text-muted"><a href={`mailto:${parish.email}`}>{parish.email}</a></dd>
+                </div>
+              ) : null}
+              {parish.officeHours ? (
+                <div>
+                  <dt className="font-medium">{t("Secrétariat")}</dt>
+                  <dd className="text-muted">{parish.officeHours}</dd>
+                </div>
+              ) : null}
               {parish.churchOpen ? (
                 <div>
                   <dt className="font-medium">{t("Ouverture de l’église")}</dt>
@@ -135,11 +139,7 @@ export default function Contact() {
               {t("Itinéraire")}
             </CtaLink>
           </div>
-        ) : (
-          <ComingSoon className="mt-4">
-            {t("L’adresse précise, le repère d’accès et le point GPS officiel remplaceront cette carte de quartier.")}
-          </ComingSoon>
-        )}
+        ) : null}
       </Section>
 
       <Section id="soutien" title={t("Dons, offrandes et quêtes")}>
@@ -158,14 +158,7 @@ export default function Contact() {
             ))}
           </div>
         ) : (
-          <div className="grid gap-4 md:grid-cols-3">
-            {['Mobile Money', 'Orange Money', t('Virement / diaspora')].map((label) => (
-              <Card key={label}>
-                <p className="text-xs tracking-[0.2em] text-wine uppercase">{label}</p>
-                <p className="mt-3 text-muted">{t("Coordonnées à confirmer")}</p>
-              </Card>
-            ))}
-          </div>
+          <p className="text-muted">{t("Pour faire un don ou une offrande, adressez-vous au secrétariat paroissial.")}</p>
         )}
         {projects.length ? (
           <div className="mt-8 grid gap-4 md:grid-cols-2">

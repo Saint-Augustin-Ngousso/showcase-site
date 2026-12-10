@@ -73,7 +73,7 @@ export default function AssociationDetail() {
                   ))}
                 </dl>
               ) : (
-                <p className="mt-3 text-sm text-muted">{t("Jour de réunion et responsable à préciser.")}</p>
+                <p className="mt-3 text-sm text-muted">{t("Renseignez-vous au secrétariat paroissial.")}</p>
               )}
               {a.isYouth ? <p className="mt-3 text-xs tracking-wide text-wine uppercase">{t("Groupe de jeunes")}</p> : null}
               <div className="mt-5">

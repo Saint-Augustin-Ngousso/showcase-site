@@ -1,7 +1,7 @@
 import { useSearchParams } from 'react-router-dom'
 import { useSite } from '../data/SiteContext.jsx'
 import PastoralForm from '../components/PastoralForm.jsx'
-import { Card, ComingSoon, CtaLink, PageHero, Section } from '../components/Layout.jsx'
+import { Card, CtaLink, PageHero, Section } from '../components/Layout.jsx'
 import { t } from '../i18n/index.jsx'
 
 function MassTable({ rows, showDays = false }) {
@@ -43,10 +43,6 @@ export default function Messes() {
   const extraAppointments = (schedules.appointments || []).filter(
     (a) => !['confessions', 'enseignement', 'adoration', 'permanence'].includes(a.id) && (a.days || a.hours),
   )
-  const missing = []
-  if (!teaching.hours || !teaching.place) missing.push(t('heure et lieu de l’enseignement du mercredi'))
-  if (!schedules.weekday.length) missing.push(t('messes de semaine'))
-  if (!adoration.days) missing.push(t('adoration'))
 
   return (
     <>
@@ -83,7 +79,7 @@ export default function Messes() {
           <Card>
             <h3 className="font-serif text-2xl text-wine">{t("Confessions")}</h3>
             <p className="mt-3">
-              {confessions.days ? t('Chaque {day}', { day: confessions.days.toLowerCase() }) : t('Jours à préciser')}
+              {confessions.days ? t('Chaque {day}', { day: confessions.days.toLowerCase() }) : t('Renseignez-vous au secrétariat')}
               {confessions.hours ? ` · ${confessions.hours}` : ''}
               {confessions.place ? `, ${confessions.place.toLowerCase()}` : ''}.
             </p>
@@ -126,11 +122,6 @@ export default function Messes() {
             </Card>
           ))}
         </div>
-        {missing.length ? (
-          <div className="mt-6">
-            <ComingSoon>{t('À préciser avant publication :')} {missing.join(', ')}.</ComingSoon>
-          </div>
-        ) : null}
       </Section>
 
       <Section id="sacrements" title={t("Démarches pour les sacrements")}>

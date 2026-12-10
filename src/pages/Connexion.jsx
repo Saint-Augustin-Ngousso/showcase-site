@@ -160,7 +160,7 @@ export default function Connexion() {
             ) : config && !config.unreachable ? (
               <p className="text-sm text-muted">{t("La connexion Google n’est pas encore configurée sur le serveur.")}</p>
             ) : null}
-            {config?.dev_login ? (
+            {import.meta.env.DEV && config?.dev_login ? (
               <DevLogin onLogin={(email, role) => afterLogin(login('/auth/dev-login/', { email, role }))} />
             ) : null}
             {error ? <p className="mt-4 text-sm text-wine">{error}</p> : null}

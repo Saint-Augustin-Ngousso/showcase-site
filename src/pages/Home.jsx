@@ -102,7 +102,7 @@ export default function Home() {
           </Card>
           <Card>
             <p className="text-xs tracking-[0.2em] text-wine uppercase">{t("Confessions")}</p>
-            <p className="font-serif mt-2 text-2xl">{schedules.confessions.hours || 'À préciser'}</p>
+            <p className="font-serif mt-2 text-2xl">{schedules.confessions.hours || t('Au secrétariat')}</p>
             <p className="mt-1 text-sm text-muted">
               {schedules.confessions.days ? t('Chaque {day}', { day: schedules.confessions.days.toLowerCase() }) : ''}
               {schedules.confessions.place ? `, ${schedules.confessions.place.toLowerCase()}` : ''}.

@@ -22,6 +22,7 @@ export default function EnseignementDetail() {
     item.audio ? { id: 'main', src: item.audio, caption: '' } : null,
     ...media.filter((m) => m.kind === 'audio'),
   ].filter(Boolean)
+  const pdfs = media.filter((m) => m.kind === 'pdf')
   const others = homilies.filter((h) => h.id !== item.id).slice(0, 3)
 
   return (
@@ -35,6 +36,22 @@ export default function EnseignementDetail() {
           {item.cover ? <img src={item.cover} alt="" className="max-h-[30rem] w-full object-cover" /> : null}
           {item.excerpt ? <p className="font-serif text-2xl leading-snug text-wine">{item.excerpt}</p> : null}
           {item.text ? <div className="whitespace-pre-line text-lg leading-relaxed text-ink/90">{item.text}</div> : null}
+
+          {pdfs.length ? (
+            <div>
+              <h2 className="font-serif text-2xl">{t("Documents")}</h2>
+              <ul className="mt-3 grid gap-2">
+                {pdfs.map((doc) => (
+                  <li key={doc.id}>
+                    <a href={doc.src} target="_blank" rel="noreferrer" className="flex items-center justify-between gap-3 border border-gold/30 bg-white p-3 hover:border-wine">
+                      <span>{doc.caption || decodeURIComponent(doc.src.split('/').pop())}</span>
+                      <span className="text-xs tracking-[0.15em] text-wine uppercase">{t("Lire le PDF")}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
 
           {audios.length ? (
             <div>

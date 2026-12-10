@@ -122,7 +122,7 @@ export function enrich(data) {
       const first = schedules.sunday?.[0]
       return {
         label: daysUntilSunday === 0 ? t('Aujourd’hui') : t('Prochain dimanche'),
-        time: first?.time || t('À préciser'),
+        time: first?.time || '',
         note: first ? massPlaces(first) : '',
         date: target.toLocaleDateString(locale(), { weekday: 'long', day: 'numeric', month: 'long' }),
       }

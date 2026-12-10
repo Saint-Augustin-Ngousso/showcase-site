@@ -85,8 +85,9 @@ export const RESOURCES = [
     group: 'Prêtres et horaires',
     label: 'Prêtres',
     endpoint: '/priests/',
-    role: 'pretre',
-    columns: ['title', 'name', 'role'],
+    role: 'admin',
+    intro: 'Liste des prêtres de la paroisse. Pour relier un compte Google à l’un de ces noms, passez par « Utilisateurs et rôles ».',
+    columns: ['title', 'name', 'role', 'user_email'],
     fields: [
       f('title', 'Titre (Mgr, Abbé, Père…)', 'text', { required: true }),
       f('name', 'Nom', 'text', { required: true }),
@@ -351,7 +352,7 @@ export const RESOURCES = [
     columns: ['cover', 'date', 'title', 'priest_name', 'media_count'],
     intro:
       'Seuls le titre et la date sont obligatoires. Après l’enregistrement, « Modifier » permet d’ajouter autant d’images, de vidéos et d’audios que nécessaire.',
-    attachments: { parentField: 'homily', kinds: ['image', 'video', 'audio'], title: 'Images, vidéos et audios' },
+    attachments: { parentField: 'homily', kinds: ['pdf', 'image', 'video', 'audio'], title: 'Documents PDF, images, vidéos et audios' },
     fields: [
       f('kind', 'Type', 'select', { options: [['homelie', 'Homélie'], ['enseignement', 'Enseignement du mercredi']], default: 'homelie' }),
       f('priest', 'Prêtre', 'fk', { endpoint: '/priests/', labelKey: 'name' }),

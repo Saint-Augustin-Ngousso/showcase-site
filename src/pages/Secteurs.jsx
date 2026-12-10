@@ -18,10 +18,10 @@ export default function Secteurs() {
               <p className="text-xs tracking-[0.2em] text-wine uppercase">{t("Secteur")}</p>
               <h2 className="font-serif mt-2 text-3xl">{sector.saint}</h2>
               <p className="mt-3 text-sm">{sector.chaplain}</p>
-              <p className="mt-1 text-sm text-muted">{t('Responsables laïcs :')} {sector.layLeaders || t('à compléter')}</p>
+              {sector.layLeaders ? <p className="mt-1 text-sm text-muted">{t('Responsables laïcs :')} {sector.layLeaders}</p> : null}
               <p className="mt-3 flex-1 text-muted">{sector.blurb}</p>
               <p className="mt-3 text-sm text-wine">
-                {sector.cevs.length ? `${sector.cevs.length} CEV` : t('Liste des CEV à fournir')}
+                {sector.cevs.length ? `${sector.cevs.length} CEV` : ''}
               </p>
               <div className="mt-5">
                 <CtaLink to={`/secteurs/${sector.id}`}>{t('Voir le secteur {name}', { name: sector.saint })}</CtaLink>

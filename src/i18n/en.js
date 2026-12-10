@@ -337,6 +337,11 @@ const EN = {
   'Indiquez en motif « Don », « Messe » ou « Presbytère », puis gardez votre reçu.':
     'Add “Donation”, “Mass” or “Presbytery” as the reference, and keep your receipt.',
   'Coordonnées à confirmer': 'Details to be confirmed',
+  'Pour faire un don ou une offrande, adressez-vous au secrétariat paroissial.': 'To make a donation or an offering, please contact the parish office.',
+  'Renseignez-vous au secrétariat paroissial.': 'Please ask at the parish office.',
+  'Renseignez-vous au secrétariat': 'Please ask at the parish office',
+  'Au secrétariat': 'At the parish office',
+  'Lire le PDF': 'Read the PDF',
   'Écrire au secrétariat': 'Write to the parish office',
   'Message envoyé': 'Message sent',
   'Plan d’accès': 'How to get here',

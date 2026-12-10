@@ -6,6 +6,8 @@ import { api } from '../lib/api.js'
 export default function Users() {
   const { user: me, hasRole } = useAuth()
   const [users, setUsers] = useState([])
+  const [priests, setPriests] = useState([])
+  const [choosing, setChoosing] = useState(null) // { user, role } : rôle de prêtre en attente du choix du nom
   const [q, setQ] = useState('')
   const [role, setRole] = useState('')
   const [message, setMessage] = useState('')
@@ -17,6 +19,10 @@ export default function Users() {
     if (role) params.set('role', role)
     api(`/users/?${params}`).then(setUsers).catch((err) => setError(err.message))
   }, [q, role])
+
+  useEffect(() => {
+    api('/priests/').then(setPriests).catch(() => {})
+  }, [users])
 
   useEffect(() => {
     const timer = setTimeout(load, 250)
@@ -32,6 +38,7 @@ export default function Users() {
     try {
       await api(`/users/${user.id}/`, { method: 'PATCH', body })
       setMessage(`${user.name} : ${label}.`)
+      setChoosing(null)
       load()
     } catch (err) {
       setError(err.message)
@@ -54,6 +61,7 @@ export default function Users() {
           </li>
         </ul>
         <p>La personne doit s’être connectée une première fois pour apparaître dans la liste.</p>
+        <p>Pour le rôle <strong>Prêtre</strong>, choisissez son nom parmi les prêtres de la paroisse (rubrique « Prêtres »).</p>
       </div>
       {message ? <p className="mt-3 border border-gold bg-gold-light/40 px-3 py-2 text-sm">{message}</p> : null}
       {error ? <p className="mt-3 border border-wine/40 bg-wine/5 px-3 py-2 text-sm text-wine">{error}</p> : null}
@@ -98,6 +106,7 @@ export default function Users() {
                       disabled={self || user.is_superuser}
                       onChange={(e) => {
                         const next = e.target.value
+                        if (next === 'pretre') return setChoosing({ user, role: next })
                         if (['cure', 'admin'].includes(next) && !window.confirm(`Donner le rôle « ${ROLE_LABELS[next]} » à ${user.name} ? Cette personne pourra gérer les rôles et les comptes de dons.`)) return
                         patch(user, { role: next }, `rôle « ${ROLE_LABELS[next]} »`)
                       }}
@@ -109,6 +118,31 @@ export default function Users() {
                         </option>
                       ))}
                     </select>
+                    {choosing?.user.id === user.id ? (
+                      <select
+                        autoFocus
+                        defaultValue=""
+                        onChange={(e) => {
+                          const priest = priests.find((p) => String(p.id) === e.target.value)
+                          if (priest) patch(user, { role: 'pretre', priest: priest.id }, `prêtre : ${priest.title} ${priest.name}`)
+                        }}
+                        className="mt-1 block border border-gold px-2 py-1"
+                      >
+                        <option value="" disabled>Quel prêtre ?</option>
+                        {priests.map((p) => (
+                          <option key={p.id} value={p.id} disabled={Boolean(p.user && p.user !== user.id)}>
+                            {p.title} {p.name}{p.user && p.user !== user.id ? ` (déjà relié : ${p.user_email})` : ''}
+                          </option>
+                        ))}
+                      </select>
+                    ) : null}
+                    {choosing?.user.id === user.id ? (
+                      <button type="button" onClick={() => setChoosing(null)} className="mt-1 text-xs text-wine underline">
+                        Annuler
+                      </button>
+                    ) : user.priest_name ? (
+                      <p className="mt-1 text-xs text-muted">{user.priest_name}</p>
+                    ) : null}
                   </td>
                   <td className="px-3 py-2 text-muted">{user.last_login ? new Date(user.last_login).toLocaleString('fr-FR') : '—'}</td>
                   <td className="px-3 py-2">

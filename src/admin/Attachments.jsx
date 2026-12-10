@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useState } from 'react'
 import { api } from '../lib/api.js'
 
-const KIND_LABELS = { image: 'Images', video: 'Vidéos (liens)', audio: 'Audios' }
-const ACCEPT = { image: 'image/jpeg,image/png,image/webp,image/gif', audio: 'audio/*' }
+const KIND_LABELS = { image: 'Images', video: 'Vidéos (liens)', audio: 'Audios', pdf: 'Documents PDF' }
+const ACCEPT = { image: 'image/jpeg,image/png,image/webp,image/gif', audio: 'audio/*', pdf: 'application/pdf,.pdf' }
 
 /** Médias rattachés à un élément (enseignement ou association). */
 export default function Attachments({ config, parentId }) {
@@ -89,6 +89,11 @@ export default function Attachments({ config, parentId }) {
                 <li key={item.id} className="border border-stone bg-cream p-2 text-sm">
                   {k === 'image' ? <img src={item.file} alt="" className="h-24 w-full object-cover" /> : null}
                   {k === 'audio' ? <audio controls preload="none" src={item.file} className="w-full" /> : null}
+                  {k === 'pdf' ? (
+                    <a href={item.file} target="_blank" rel="noreferrer" className="break-all text-wine underline">
+                      {decodeURIComponent(item.file.split('/').pop())}
+                    </a>
+                  ) : null}
                   {k === 'video' ? (
                     <a href={item.url} target="_blank" rel="noreferrer" className="break-all text-wine underline">
                       {item.url}
@@ -132,11 +137,11 @@ export default function Attachments({ config, parentId }) {
           </label>
         ) : (
           <label className="grid gap-1 text-xs">
-            {kind === 'image' ? 'Une ou plusieurs images' : 'Fichier audio'}
+            {kind === 'image' ? 'Une ou plusieurs images' : kind === 'pdf' ? 'Un ou plusieurs PDF' : 'Fichier audio'}
             <input
               type="file"
               required
-              multiple={kind === 'image'}
+              multiple={kind === 'image' || kind === 'pdf'}
               accept={ACCEPT[kind]}
               onChange={(e) => setFiles([...e.target.files])}
               className="text-sm"
