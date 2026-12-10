@@ -24,7 +24,7 @@ export default function Confidentialite() {
             {t("La connexion avec Google est facultative : la consultation du site ne demande aucun compte. Si vous vous connectez, la paroisse conserve votre nom, votre adresse e-mail et votre photo de profil Google, pour signer vos intentions et vos témoignages.")}
           </p>
           <p>
-            {t('Pour toute demande d’accès ou de suppression de vos données :')} {parish.email || t('courriel paroissial à publier')}.
+            {t('Pour toute demande d’accès ou de suppression de vos données :')} {parish.email || t('adressez-vous au secrétariat paroissial')}.
           </p>
         </div>
       </Section>

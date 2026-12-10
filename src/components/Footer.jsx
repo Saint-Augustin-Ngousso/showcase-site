@@ -24,9 +24,7 @@ export default function Footer() {
             <a href={parish.whatsapp} className="mt-4 inline-flex border border-gold-light px-3 py-2 text-xs uppercase">
               {t("WhatsApp paroissial")}
             </a>
-          ) : (
-            <p className="mt-4 text-xs text-cream/50">{t("WhatsApp paroissial à publier")}</p>
-          )}
+          ) : null}
         </div>
 
         <div>

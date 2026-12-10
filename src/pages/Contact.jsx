@@ -100,10 +100,12 @@ export default function Contact() {
                   <dd className="text-muted">{parish.churchOpen}</dd>
                 </div>
               ) : null}
-              <div>
-                <dt className="font-medium">{t("WhatsApp paroissial")}</dt>
-                <dd className="text-muted">{parish.whatsappNumber ? `+${parish.whatsappNumber}` : 'Compte à publier dès confirmation.'}</dd>
-              </div>
+              {parish.whatsappNumber ? (
+                <div>
+                  <dt className="font-medium">{t("WhatsApp paroissial")}</dt>
+                  <dd className="text-muted">+{parish.whatsappNumber}</dd>
+                </div>
+              ) : null}
             </dl>
             {parish.whatsapp ? (
               <div className="mt-6">

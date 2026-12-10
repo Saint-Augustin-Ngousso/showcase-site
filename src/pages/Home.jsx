@@ -160,7 +160,7 @@ export default function Home() {
             <div className="space-y-3 whitespace-pre-line text-muted">{parish.cureWord}</div>
           ) : (
             <p className="text-muted">
-              {t('Le mot d’accueil de Mgr le curé sera publié ici. Toute la paroisse est invitée à vivre l’année pastorale sous le thème « {theme} ».', { theme: parish.themeParish })}
+              {t('Toute la paroisse est invitée à vivre l’année pastorale sous le thème « {theme} ».', { theme: parish.themeParish })}
             </p>
           )}
           <p className="font-serif mt-6 text-2xl text-wine">{parish.slogan}</p>

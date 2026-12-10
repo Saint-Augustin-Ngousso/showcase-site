@@ -76,7 +76,7 @@ export default function Pretres() {
             <p className="text-muted">
               {parish.whatsapp
                 ? t('Vous pouvez aussi écrire au numéro WhatsApp paroissial, distinct du téléphone personnel des prêtres.')
-                : t('Le numéro WhatsApp paroissial, distinct du téléphone personnel du curé, sera publié dès qu’il sera confirmé. En attendant, le secrétariat reste le premier contact.')}
+                : t('Pour joindre un prêtre, passez par le secrétariat paroissial.')}
             </p>
             <div className="mt-6">
               <CtaLink to="/contact">{t("Aller au contact")}</CtaLink>
