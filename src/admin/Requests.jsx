@@ -13,6 +13,7 @@ const KINDS = [
   ['sacrement', 'Sacrements'],
   ['pretre', 'Parler à un prêtre'],
   ['benevolat', 'Bénévolat'],
+  ['enseignement', 'Sujets d’enseignement'],
 ]
 
 export default function Requests() {

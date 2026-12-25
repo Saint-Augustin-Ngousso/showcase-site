@@ -2,6 +2,7 @@ import { Link, Navigate, useParams } from 'react-router-dom'
 import { formatDate } from '../data/content.js'
 import { useSite } from '../data/SiteContext.jsx'
 import { PhotoGallery, VideoEmbed } from '../components/Media.jsx'
+import ShareButtons from '../components/ShareButtons.jsx'
 import { CtaLink, PageHero, Section } from '../components/Layout.jsx'
 import { t } from '../i18n/index.jsx'
 
@@ -34,6 +35,7 @@ export default function EnseignementDetail() {
       <Section>
         <article className="mx-auto grid max-w-3xl gap-8">
           {item.cover ? <img src={item.cover} alt="" className="max-h-[30rem] w-full object-cover" /> : null}
+          <ShareButtons id={item.id} title={item.title} />
           {item.excerpt ? <p className="font-serif text-2xl leading-snug text-wine">{item.excerpt}</p> : null}
           {item.text ? <div className="whitespace-pre-line text-lg leading-relaxed text-ink/90">{item.text}</div> : null}
 
@@ -99,7 +101,8 @@ export default function EnseignementDetail() {
             ))}
           </ul>
         ) : null}
-        <p className="mt-8">
+        <p className="mt-8 flex flex-wrap gap-4">
+          <CtaLink to="/foi#demander-enseignement">{t("Proposer un sujet d’enseignement")}</CtaLink>
           <CtaLink to="/foi#homelies">{t("Tous les enseignements")}</CtaLink>
         </p>
       </Section>

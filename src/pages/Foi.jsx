@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { formatDateShort } from '../data/content.js'
 import { useSite } from '../data/SiteContext.jsx'
 import PastoralForm from '../components/PastoralForm.jsx'
+import { useAuth } from '../auth/AuthContext.jsx'
 import { Placeholder } from '../components/Media.jsx'
 import { homilyKind } from './EnseignementDetail.jsx'
 import { Card, ComingSoon, CtaLink, PageHero, Section } from '../components/Layout.jsx'
@@ -10,6 +11,7 @@ import { t } from '../i18n/index.jsx'
 
 export default function Foi() {
   const { faithQuestions, homilies, prayers, testimonials } = useSite()
+  const { user } = useAuth()
   const published = homilies.filter((item) => item.date || item.text)
 
   return (
@@ -77,6 +79,36 @@ export default function Foi() {
         ) : (
           <ComingSoon>{t("Les textes et, le cas échéant, l’audio seront déposés par les prêtres après relecture.")}</ComingSoon>
         )}
+      </Section>
+
+      <Section id="demander-enseignement" tone="stone" title={t("Proposer un sujet d’enseignement")}>
+        <div className="mx-auto max-w-2xl">
+          <p className="mb-4 text-muted">
+            {t("Un passage de la Bible, une question sur les sacrements, la prière, la famille, le travail… Dites-nous sur quoi vous aimeriez qu’un prêtre fasse un enseignement. Les sujets reçus nourrissent l’enseignement du mercredi et les publications de cette page.")}
+          </p>
+          {user ? (
+            <PastoralForm
+              endpoint="/requests/"
+              submitLabel={t("Proposer ce sujet")}
+              successTitle={t("Merci pour votre proposition")}
+              successText={t("Les prêtres la liront. Les enseignements publiés apparaîtront sur cette page.")}
+              sensitiveNotice={false}
+              toPayload={(f) => ({ kind: 'enseignement', name: 'compte', contact: f.contact, subject: f.sujet, message: f.details || f.sujet })}
+              fields={[
+                { name: 'sujet', label: 'Sujet souhaité', required: true },
+                { name: 'details', label: 'Précisions (facultatif)', type: 'textarea' },
+                { name: 'contact', label: 'Téléphone, si vous préférez être prévenu par WhatsApp (facultatif)' },
+              ]}
+            />
+          ) : (
+            <Card>
+              <p className="text-muted">{t("Pour proposer un sujet, connectez-vous avec votre compte Google : les prêtres savent ainsi qui fait la demande et peuvent vous répondre.")}</p>
+              <div className="mt-4">
+                <CtaLink to="/connexion">{t("Se connecter")}</CtaLink>
+              </div>
+            </Card>
+          )}
+        </div>
       </Section>
 
       <Section id="foi-catholique" title={t("Comprendre la foi catholique")}>
