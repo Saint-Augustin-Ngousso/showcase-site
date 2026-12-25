@@ -12,6 +12,7 @@ import Agenda from './pages/Agenda.jsx'
 import Contact from './pages/Contact.jsx'
 import Foi from './pages/Foi.jsx'
 import Priere from './pages/Priere.jsx'
+import MonMouvement from './pages/MonMouvement.jsx'
 import Mediatheque from './pages/Mediatheque.jsx'
 import Recherche from './pages/Recherche.jsx'
 import Confidentialite from './pages/Confidentialite.jsx'
@@ -66,6 +67,7 @@ export default function App() {
         <Route path="foi" element={<Foi />} />
         <Route path="foi/enseignements/:id" element={<EnseignementDetail />} />
         <Route path="priere" element={<Priere />} />
+        <Route path="mon-mouvement" element={<MonMouvement />} />
         <Route path="mediatheque" element={<Mediatheque />} />
         <Route path="recherche" element={<Recherche />} />
         <Route path="confidentialite" element={<Confidentialite />} />

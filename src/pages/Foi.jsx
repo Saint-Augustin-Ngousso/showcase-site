@@ -6,11 +6,12 @@ import { useAuth } from '../auth/AuthContext.jsx'
 import { Placeholder } from '../components/Media.jsx'
 import { homilyKind } from './EnseignementDetail.jsx'
 import { Card, ComingSoon, CtaLink, PageHero, Section } from '../components/Layout.jsx'
-import { t } from '../i18n/index.jsx'
+import { locale, t } from '../i18n/index.jsx'
 
 
 export default function Foi() {
-  const { faithQuestions, homilies, prayers, testimonials } = useSite()
+  const { faithQuestions, homilies, parish, prayers, testimonials } = useSite()
+  const today = new Date().toLocaleDateString(locale(), { weekday: 'long' }).toLowerCase()
   const { user } = useAuth()
   const published = homilies.filter((item) => item.date || item.text)
 
@@ -19,6 +20,25 @@ export default function Foi() {
       <PageHero kicker={t("Grandir dans la foi")} title={t("Enseignements")}>
         {t("Homélies et enseignement du mercredi, pour prolonger ce qui est annoncé à la messe.")}
       </PageHero>
+
+      {parish.weeklyRhythm?.length ? (
+        <Section eyebrow={t("Chaque semaine")} title={t("Le rendez-vous de la semaine")}>
+          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {parish.weeklyRhythm.map((line) => {
+              const [day, ...rest] = line.split(':')
+              const isToday = day.trim().toLowerCase() === today
+              return (
+                <li key={line} className={`border p-4 ${isToday ? 'border-wine bg-wine text-cream' : 'border-gold/30 bg-white'}`}>
+                  <span className={`text-xs tracking-[0.2em] uppercase ${isToday ? 'text-cream/80' : 'text-wine'}`}>
+                    {isToday ? `${t('Aujourd’hui')} · ${day.trim()}` : day.trim()}
+                  </span>
+                  <span className="font-serif mt-1 block text-xl leading-tight">{rest.join(':').trim() || line}</span>
+                </li>
+              )
+            })}
+          </ul>
+        </Section>
+      ) : null}
 
       <Section eyebrow={t("Prier")} title={t("Des prières pour commencer")}>
         <div className="grid gap-4 md:grid-cols-2">

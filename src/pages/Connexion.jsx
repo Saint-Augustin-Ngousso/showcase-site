@@ -130,6 +130,7 @@ export default function Connexion() {
             <div className="mt-6 flex flex-wrap gap-3">
               <CtaLink to="/">{t("Aller à l’accueil")}</CtaLink>
               {hasRole('secretariat') ? <CtaLink to="/espace">{t("Administration")}</CtaLink> : null}
+              {user.association ? <CtaLink to="/mon-mouvement">{t('Mon mouvement')}</CtaLink> : null}
               <button type="button" onClick={logout} className="border border-wine px-4 py-2.5 text-xs text-wine uppercase sm:text-sm">
                 {t("Se déconnecter")}
               </button>

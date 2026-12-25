@@ -7,6 +7,7 @@ export default function Users() {
   const { user: me, hasRole } = useAuth()
   const [users, setUsers] = useState([])
   const [priests, setPriests] = useState([])
+  const [associations, setAssociations] = useState([])
   const [choosing, setChoosing] = useState(null) // { user, role } : rôle de prêtre en attente du choix du nom
   const [q, setQ] = useState('')
   const [role, setRole] = useState('')
@@ -23,6 +24,10 @@ export default function Users() {
   useEffect(() => {
     api('/priests/').then(setPriests).catch(() => {})
   }, [users])
+
+  useEffect(() => {
+    api('/associations/').then(setAssociations).catch(() => {})
+  }, [])
 
   useEffect(() => {
     const timer = setTimeout(load, 250)
@@ -82,6 +87,7 @@ export default function Users() {
             <tr>
               <th className="px-3 py-2">Personne</th>
               <th className="px-3 py-2">Rôle</th>
+              <th className="px-3 py-2">Responsable du mouvement</th>
               <th className="px-3 py-2">Dernière connexion</th>
               <th className="px-3 py-2">Compte</th>
             </tr>
@@ -143,6 +149,23 @@ export default function Users() {
                     ) : user.priest_name ? (
                       <p className="mt-1 text-xs text-muted">{user.priest_name}</p>
                     ) : null}
+                  </td>
+                  <td className="px-3 py-2">
+                    <select
+                      value={user.association || ''}
+                      onChange={(e) => {
+                        const a = associations.find((x) => String(x.id) === e.target.value)
+                        patch(user, { association: a ? a.id : null }, a ? `responsable de « ${a.name} »` : 'plus responsable de mouvement')
+                      }}
+                      className="max-w-[14rem] border border-stone px-2 py-1"
+                    >
+                      <option value="">—</option>
+                      {associations.map((a) => (
+                        <option key={a.id} value={a.id}>
+                          {a.name}
+                        </option>
+                      ))}
+                    </select>
                   </td>
                   <td className="px-3 py-2 text-muted">{user.last_login ? new Date(user.last_login).toLocaleString('fr-FR') : '—'}</td>
                   <td className="px-3 py-2">

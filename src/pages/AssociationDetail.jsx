@@ -1,3 +1,4 @@
+import { formatDate } from '../data/content.js'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { useSite } from '../data/SiteContext.jsx'
 import { PhotoGallery, Placeholder } from '../components/Media.jsx'
@@ -29,6 +30,7 @@ export default function AssociationDetail() {
   if (!a) return <Navigate to="/mouvements" replace />
 
   const photos = (a.media || []).filter((m) => m.kind === 'image')
+  const activities = (site.news || []).filter((n) => n.association === a.slug)
   const facts = [
     [t('Saint patron'), a.patronSaint],
     [t('Réunion'), a.meeting],
@@ -83,6 +85,23 @@ export default function AssociationDetail() {
           </aside>
         </div>
       </Section>
+
+      {activities.length ? (
+        <Section title={t('Nos activités')}>
+          <div className="grid gap-8">
+            {activities.map((n) => (
+              <article key={n.slug} className="grid gap-3">
+                <p className="text-xs tracking-[0.15em] text-wine uppercase">{formatDate(n.date)}</p>
+                <h3 className="font-serif text-2xl">{n.title}</h3>
+                <p className="whitespace-pre-line text-muted">{n.text}</p>
+                {n.photos?.length ? (
+                  <PhotoGallery items={n.photos.map((src, i) => ({ id: `${n.slug}-${i}`, src, caption: n.title }))} />
+                ) : null}
+              </article>
+            ))}
+          </div>
+        </Section>
+      ) : null}
 
       {photos.length ? (
         <Section tone="stone" title={t("En images")}>

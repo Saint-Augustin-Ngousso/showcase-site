@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { massPlaces, useSite } from '../data/SiteContext.jsx'
 import { groupUpcoming, isoDay, relativeDay } from '../data/dates.js'
 import EventList from '../components/EventList.jsx'
+import PrayerWall from '../components/PrayerWall.jsx'
 import { Card, CtaLink, PhotoGrid, Section } from '../components/Layout.jsx'
 import { t } from '../i18n/index.jsx'
 
@@ -130,6 +131,13 @@ export default function Home() {
           </div>
         </Section>
       ) : null}
+
+      <Section eyebrow={t("Communion")} title={t("Prions les uns pour les autres")}>
+        <PrayerWall limit={3} />
+        <div className="mt-6">
+          <CtaLink to="/priere">{t("Confier une intention de prière")}</CtaLink>
+        </div>
+      </Section>
 
       <Section eyebrow={t("Dimanche")} title={t("Horaires des messes")}>
         <p className="mb-6 max-w-2xl text-muted">

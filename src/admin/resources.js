@@ -356,7 +356,10 @@ export const RESOURCES = [
     fields: [
       f('kind', 'Type', 'select', { options: [['homelie', 'Homélie'], ['enseignement', 'Enseignement du mercredi']], default: 'homelie' }),
       f('priest', 'Prêtre', 'fk', { endpoint: '/priests/', labelKey: 'name' }),
-      f('date', 'Date', 'date', { required: true }),
+      f('date', 'Date de parution', 'date', {
+        required: true,
+        help: 'Publié à l’avance, l’enseignement n’apparaît sur le site qu’à partir de cette date. Ex. : le mercredi suivant.',
+      }),
       f('title', 'Titre', 'text', { required: true }),
       f('cover', 'Image principale', 'image', { help: 'Affichée sur la carte de l’enseignement.' }),
       f('excerpt', 'Résumé', 'textarea', { rows: 3 }),

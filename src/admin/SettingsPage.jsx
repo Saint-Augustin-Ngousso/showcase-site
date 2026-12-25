@@ -5,7 +5,7 @@ import { FieldRow, buildBody } from './fields.jsx'
 import Translations, { cleanI18n } from './Translations.jsx'
 
 const TRANSLATE = [
-  'diocese', 'worship_places', 'theme_parish', 'theme_diocesan', 'slogan', 'year_label', 'objective', 'cure_word',
+  'diocese', 'worship_places', 'theme_parish', 'theme_diocesan', 'slogan', 'year_label', 'objective', 'cure_word', 'weekly_rhythm',
   'zone', 'landmark', 'transport', 'office_hours', 'church_open', 'donations_intro', 'choirs_note',
 ]
 
@@ -42,6 +42,10 @@ const SECTIONS = [
     title: 'Textes',
     fields: [
       f('cure_word', 'Mot du curé (page d’accueil)', 'textarea', { rows: 6 }),
+      f('weekly_rhythm', 'Rendez-vous de la semaine (un par ligne)', 'lines', {
+        rows: 4,
+        help: 'Ex. : « Mercredi : l’enseignement de la semaine ». Affiché sur la page Enseignements, avec le jour du jour mis en avant.',
+      }),
       f('donations_intro', 'Introduction de la rubrique dons', 'textarea'),
     ],
   },
